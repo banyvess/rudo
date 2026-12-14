@@ -1,0 +1,286 @@
+@import 'tailwindcss';
+
+/* ---------- Design tokens (usable as Tailwind classes) ---------- */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fredoka', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --color-rudo-red: #e53935;
+  --color-rudo-green: #2e9e48;
+  --color-rudo-yellow: #f9b803;
+  --color-rudo-blue: #1e7be5;
+
+  --color-night-950: #070b18;
+  --color-night-900: #0b1020;
+  --color-night-800: #131a33;
+  --color-night-700: #1d2647;
+
+  --animate-token-bob: token-bob 2.4s ease-in-out infinite;
+  --animate-glow-pulse: glow-pulse 1.6s ease-in-out infinite;
+  --animate-screen-in: screen-in 380ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-sheet-up: sheet-up 340ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-fade-in: fade-in 250ms ease both;
+  --animate-pop-in: pop-in 420ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-eq: eq 0.9s ease-in-out infinite;
+  --animate-shine: shine 3.4s ease-in-out infinite;
+  --animate-spin-slow: spin 6s linear infinite;
+  --animate-ring-pulse: ring-pulse 1.4s ease-out infinite;
+
+  /* Living Elements theme */
+  --animate-breathe: breathe 2.8s ease-in-out infinite;
+  --animate-water-a: water-a 9s linear infinite;
+  --animate-water-b: water-b 13s linear infinite;
+  --animate-gold-sweep: gold-sweep 5.5s ease-in-out infinite;
+}
+
+/* ---------- Living Elements: figures + living board ---------- */
+
+/* Idle: the figures breathe gently while standing still */
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.015, 1.045);
+  }
+}
+
+/* Water: each layer drifts exactly one pattern tile per loop (seamless).
+   The tile sizes (8cqw / 6cqw) are set in Board.jsx. */
+@keyframes water-a {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(8cqw, 8cqw);
+  }
+}
+
+@keyframes water-b {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-6cqw, 6cqw);
+  }
+}
+
+/* Gold: a soft reflection sweeps across, then rests */
+@keyframes gold-sweep {
+  0% {
+    transform: translateX(0) skewX(-20deg);
+  }
+  45%,
+  100% {
+    transform: translateX(400%) skewX(-20deg);
+  }
+}
+
+/* Arms and legs of the figures swing from the shoulder / hip
+   (the walking itself is played from CharacterToken.jsx) */
+.rudo-limb {
+  transform-box: fill-box;
+  transform-origin: 50% 8%;
+}
+
+@keyframes token-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6%);
+  }
+}
+
+/* Halo around a token you can move */
+@keyframes ring-pulse {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.82);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0);
+  }
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(8deg);
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+  60%,
+  100% {
+    transform: translateX(350%) skewX(-20deg);
+  }
+}
+
+/* ---------- Base styles ---------- */
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: #f1f5f9;
+    background-color: var(--color-night-950);
+    background-image: radial-gradient(
+        ellipse at 20% 0%,
+        rgba(229, 57, 53, 0.18),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse at 100% 30%,
+        rgba(46, 158, 72, 0.14),
+        transparent 50%
+      ),
+      radial-gradient(
+        ellipse at 80% 100%,
+        rgba(249, 184, 3, 0.14),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse at 0% 90%,
+        rgba(30, 123, 229, 0.18),
+        transparent 50%
+      );
+    background-attachment: fixed;
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: none;
+  }
+
+  input,
+  textarea {
+    user-select: text;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+}
+
+/* ---------- Respect "reduce motion" on phones and computers ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ---------- Small utilities ---------- */
+@utility text-shadow-soft {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+@utility safe-px {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+@utility safe-pb {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@utility glass {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.09),
+    rgba(255, 255, 255, 0.03)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
