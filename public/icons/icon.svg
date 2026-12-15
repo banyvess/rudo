@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>RUDO</title>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#1d2647"/>
+      <stop offset="1" stop-color="#070b18"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ball" cx="35%" cy="30%" r="70%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".6" stop-color="#e2e8f0"/>
+      <stop offset="1" stop-color="#94a3b8"/>
+    </radialGradient>
+    <linearGradient id="q-red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff7a6e"/>
+      <stop offset=".6" stop-color="#e53935"/>
+      <stop offset="1" stop-color="#9b1c19"/>
+    </linearGradient>
+    <linearGradient id="q-green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6fd68a"/>
+      <stop offset=".6" stop-color="#2e9e48"/>
+      <stop offset="1" stop-color="#17602a"/>
+    </linearGradient>
+    <linearGradient id="q-blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#73b4ff"/>
+      <stop offset=".6" stop-color="#1e7be5"/>
+      <stop offset="1" stop-color="#0d4597"/>
+    </linearGradient>
+    <linearGradient id="q-yellow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe27a"/>
+      <stop offset=".6" stop-color="#f9b803"/>
+      <stop offset="1" stop-color="#a87800"/>
+    </linearGradient>
+    <clipPath id="tile"><rect x="0" y="0" width="340" height="340" rx="95.2"/></clipPath>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="20.4" stdDeviation="23.8" flood-color="#000" flood-opacity=".7"/>
+    </filter>
+    <filter id="ballshadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="6.8" stdDeviation="10.2" flood-color="#000" flood-opacity=".45"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="323.0" fill="url(#glow)"/>
+  <g transform="translate(256 256) rotate(45)">
+    <g transform="translate(-170.0 -170.0)" filter="url(#shadow)">
+      <g clip-path="url(#tile)">
+      <rect x="0" y="0" width="170.0" height="170.0" fill="url(#q-red)"/>
+      <rect x="170.0" y="0" width="170.0" height="170.0" fill="url(#q-green)"/>
+      <rect x="0" y="170.0" width="170.0" height="170.0" fill="url(#q-blue)"/>
+      <rect x="170.0" y="170.0" width="170.0" height="170.0" fill="url(#q-yellow)"/>
+      </g>
+      <rect x="5.95" y="5.95" width="328.1" height="328.1" rx="89.25" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="11.9"/>
+    </g>
+    <circle cx="0" cy="0" r="63.8" fill="url(#ball)" filter="url(#ballshadow)"/>
+  </g>
+</svg>
