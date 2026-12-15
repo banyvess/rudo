@@ -15,6 +15,8 @@ createRoot(document.getElementById('root')).render(
 // Only in the real (built) site: the StackBlitz preview stays untouched.
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch((err) => console.warn('[RUDO] offline mode unavailable:', err))
+    navigator.serviceWorker
+      .register('/sw.js', { scope: '/' })
+      .catch((err) => console.warn('[RUDO] offline mode unavailable:', err))
   })
 }
